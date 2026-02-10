@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Naves Espaciales — Versión Pro (Sprites)</title>
+    <link rel="stylesheet" href="css/estylos.css">
+  </head>
+  <body>
+    <div id="gameWrap">
+      <header>
+        <h1>Naves Espaciales 🚀 — Versión Pro (Sprites)</h1>
+        <div class="controls">
+          <button id="btnFullscreen">⤢</button>
+          <button id="btnMute">🔊</button>
+          <button id="btnPause">Pausar (P)</button>
+          <button id="btnReset">Reiniciar</button>
+          <label class="panelSmall"
+            >Vol:
+            <input
+              id="vol"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.8"
+          /></label>
+          <label class="panelSmall"
+            >Dificultad:
+            <select id="difficulty">
+              <option>Fácil</option>
+              <option selected>Normal</option>
+              <option>Difícil</option>
+            </select>
+          </label>
+          <label class="panelSmall"
+            >FPS <input id="showFps" type="checkbox"
+          /></label>
+        </div>
+      </header>
+
+      <div class="hud">
+        <div>Mejor puntuación: <span id="high">0</span></div>
+        <div>
+          Puntos: <span id="score">0</span>
+          <span id="mult" class="panelSmall">x1</span>
+        </div>
+        <div>Vidas: <span id="lives">3</span></div>
+        <div>Nivel: <span id="level">1</span></div>
+      </div>
+
+      <canvas id="canvas" width="960" height="540"></canvas>
+
+      <div
+        style="
+          max-width: 960px;
+          width: 100%;
+          text-align: center;
+          color: #ccc;
+          font-size: 13px;
+        "
+      >
+        Controles: ← → o A / D para mover, SPACE para disparar, P para pausar.
+        En móvil usa los botones.
+      </div>
+    </div>
+
+    <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true">
+      <div class="touch-btn" id="leftBtn">◀</div>
+      <div class="touch-btn" id="shootBtn">●</div>
+      <div class="touch-btn" id="rightBtn">▶</div>
+    </div>
+
+    <div class="leaderboard" id="leaderboardBox">
+      <strong>Top 5</strong>
+      <ol
+        id="leaderboardList"
+        style="padding-left: 18px; margin: 6px 0 0 0"
+      ></ol>
+    </div>
+    <script src="javascript/logica.js"></script>
+  </body>
+</html>
